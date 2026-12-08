@@ -1,0 +1,219 @@
+{
+  "jurisdiction": "India",
+  "framework": "Legal Metrology (Packaged Commodities) Rules, 2011",
+  "scope_note": "Screening checklist for pre-packaged commodities. Applicability, exemptions, product-specific requirements, and amendments must be checked against the current law. Image-based results are not a legal determination.",
+  "rules": [
+    {
+      "rule_id": "LM-1",
+      "rule_number": "Rule 6(1)(a)",
+      "title": "Responsible business name and address",
+      "description": "Check for the name and complete address of the manufacturer, packer, or importer, as applicable.",
+      "status": "active",
+      "severity": "high",
+      "applicability": "required",
+      "check_type": "text_presence",
+      "structured_field": "manufacturer",
+      "patterns": ["\\b(?:manufactured|manufactur(?:er|ing)|packed|packaged|imported)\\s+by\\b", "\\b(?:manufacturer|packer|importer)\\b"]
+    },
+    {
+      "rule_id": "LM-2",
+      "rule_number": "Rule 6(1)(b)",
+      "title": "Common or generic commodity name",
+      "description": "Check that the package identifies the commodity by its common or generic name.",
+      "status": "active",
+      "severity": "high",
+      "applicability": "manual_review",
+      "check_type": "manual_review",
+      "review_note": "A brand name alone may not identify the commodity; verify the product description on the label."
+    },
+    {
+      "rule_id": "LM-3",
+      "rule_number": "Rule 6(1)(c)",
+      "title": "Net quantity declaration",
+      "description": "Check that the net quantity is declared in the applicable standard unit of weight, measure, or number.",
+      "status": "active",
+      "severity": "high",
+      "applicability": "required",
+      "check_type": "text_presence",
+      "structured_field": "net_quantity",
+      "patterns": ["\\bnet\\s*(?:quantity|wt\\.?|weight|volume|contents?)\\b", "\\b\\d+(?:[.,]\\d+)?\\s*(?:kg|g|mg|l|ml|cm|m|mm|(?:kilo)?lit(?:re|er)s?)\\b", "\\b(?:quantity|qty\\.?|no\\.?\\s+of\\s+(?:items|units))\\s*[:\\-]?\\s*\\d+"]
+    },
+    {
+      "rule_id": "LM-4",
+      "rule_number": "Rule 6(1)(d)",
+      "title": "Month and year declaration",
+      "description": "Check for the applicable month and year of manufacture, packing, or import.",
+      "status": "active",
+      "severity": "high",
+      "applicability": "conditional",
+      "check_type": "text_presence",
+      "patterns": ["\\b(?:mfg|mfd|manufactur(?:e|ed|ing)|packed|packing|imported)\\b", "\\b(?:date|month)\\s+of\\s+(?:manufacture|packing|import)\\b", "\\b(?:0?[1-9]|1[0-2])[/-](?:19|20)?\\d{2}\\b"]
+    },
+    {
+      "rule_id": "LM-5",
+      "rule_number": "Rule 6(1)(e)",
+      "title": "Retail sale price (MRP)",
+      "description": "Check for the retail sale price/MRP declaration required for the package.",
+      "status": "active",
+      "severity": "high",
+      "applicability": "required",
+      "check_type": "text_presence",
+      "structured_field": "mrp",
+      "patterns": ["\\b(?:m\\.?r\\.?p\\.?|maximum\\s+retail\\s+price|retail\\s+sale\\s+price)\\b", "\\b(?:rs\\.?|inr|₹)\\s*\\d+(?:[.,]\\d{1,2})?"]
+    },
+    {
+      "rule_id": "LM-6",
+      "rule_number": "Rule 6(1)(f)",
+      "title": "Consumer care contact details",
+      "description": "Check for consumer-care contact information, such as a contact name or address and a usable phone number or email.",
+      "status": "active",
+      "severity": "moderate",
+      "applicability": "required",
+      "check_type": "text_presence",
+      "patterns": ["\\b(?:consumer|customer)\\s+care\\b", "\\b(?:call|contact|helpline|toll\\s*free)\\b", "\\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}\\b", "\\b(?:\\+?\\d[\\d ()-]{7,}\\d)\\b"]
+    },
+    {
+      "rule_id": "LM-7",
+      "rule_number": "Rule 6(1)(g)",
+      "title": "Country of origin for imported packages",
+      "description": "For imported packages, check that the country of origin is declared.",
+      "status": "active",
+      "severity": "moderate",
+      "applicability": "conditional",
+      "check_type": "text_presence",
+      "patterns": ["\\bcountry\\s+of\\s+origin\\b", "\\bmade\\s+in\\b", "\\bproduct\\s+of\\b"]
+    },
+    {
+      "rule_id": "LM-8",
+      "rule_number": "Rule 6(11)",
+      "title": "Unit sale price, where applicable",
+      "description": "Check whether a unit sale price declaration is required for this package and, if so, whether it is present in the prescribed form.",
+      "status": "active",
+      "severity": "moderate",
+      "applicability": "manual_review",
+      "check_type": "manual_review",
+      "review_note": "Applicability and the prescribed unit depend on the package and current amendments; verify the current rule before deciding."
+    },
+    {
+      "rule_id": "LM-9",
+      "rule_number": "Rule 10",
+      "title": "Use of standard units",
+      "description": "Check that a quantity declaration uses the applicable standard unit of weight or measure.",
+      "status": "active",
+      "severity": "moderate",
+      "applicability": "manual_review",
+      "check_type": "manual_review",
+      "review_note": "Confirm the declared unit is permitted for the commodity and declaration; OCR detection alone cannot validate unit correctness."
+    },
+    {
+      "rule_id": "LM-10",
+      "rule_number": "Rule 8",
+      "title": "Quantity declaration matches the package",
+      "description": "Check that the declared quantity and the manner in which it is expressed are appropriate for the commodity and package.",
+      "status": "active",
+      "severity": "high",
+      "applicability": "manual_review",
+      "check_type": "manual_review",
+      "review_note": "Verifying actual contents or measurement requires inspection or measurement, not label OCR."
+    },
+    {
+      "rule_id": "LM-11",
+      "rule_number": "Rule 6 and Rule 9",
+      "title": "Required declarations on the package display panel",
+      "description": "Check the placement and presentation of required declarations on the package.",
+      "status": "active",
+      "severity": "moderate",
+      "applicability": "manual_review",
+      "check_type": "manual_review",
+      "review_note": "Confirm the applicable principal display panel and declaration placement from the complete package."
+    },
+    {
+      "rule_id": "LM-12",
+      "rule_number": "Rule 7",
+      "title": "Minimum size of declaration characters",
+      "description": "Check that required letters and numerals meet the applicable minimum height requirements.",
+      "status": "active",
+      "severity": "moderate",
+      "applicability": "manual_review",
+      "check_type": "manual_review",
+      "review_note": "Character-height requirements vary with package area and other prescribed conditions; image scale and package dimensions are needed."
+    },
+    {
+      "rule_id": "LM-13",
+      "rule_number": "Rule 9",
+      "title": "Declarations are clear and legible",
+      "description": "Check that mandatory declarations are presented clearly and remain legible on the package.",
+      "status": "active",
+      "severity": "moderate",
+      "applicability": "manual_review",
+      "check_type": "manual_review",
+      "review_note": "Review the original package image at sufficient resolution; OCR text extraction cannot establish legibility."
+    },
+    {
+      "rule_id": "LM-14",
+      "rule_number": "Rule 9",
+      "title": "Permitted language for declarations",
+      "description": "Check that mandatory declarations are in Hindi or English; additional languages may also appear.",
+      "status": "active",
+      "severity": "moderate",
+      "applicability": "manual_review",
+      "check_type": "manual_review",
+      "review_note": "Review the actual declarations and applicable exceptions; OCR language detection may be incomplete."
+    },
+    {
+      "rule_id": "LM-15",
+      "rule_number": "Rule 6(1)(e)",
+      "title": "MRP includes all taxes",
+      "description": "Check that the declared retail sale price is inclusive of all applicable taxes.",
+      "status": "active",
+      "severity": "high",
+      "applicability": "manual_review",
+      "check_type": "manual_review",
+      "review_note": "Confirm the meaning and presentation of the printed price; a detected currency value alone does not establish tax-inclusive pricing."
+    },
+    {
+      "rule_id": "LM-16",
+      "rule_number": "Rule 6 (multi-unit packages)",
+      "title": "Declarations for multi-unit packages",
+      "description": "For packages containing multiple retail units or different commodities, check the applicable package-level and individual quantity declarations.",
+      "status": "active",
+      "severity": "moderate",
+      "applicability": "conditional",
+      "check_type": "manual_review",
+      "review_note": "This check applies only to relevant package configurations; verify the current clause and any exception."
+    },
+    {
+      "rule_id": "LM-17",
+      "rule_number": "Rules 2 and 3",
+      "title": "Applicability and exemptions",
+      "description": "Determine whether the package and commodity fall within the Rules and whether a specific exemption or special provision applies.",
+      "status": "active",
+      "severity": "informational",
+      "applicability": "manual_review",
+      "check_type": "manual_review",
+      "review_note": "Package type, intended sale, quantity, and other facts may affect applicability; this cannot be determined from OCR alone."
+    },
+    {
+      "rule_id": "LM-18",
+      "rule_number": "Rule 6(1)(c)",
+      "title": "Quantity for packages sold by number",
+      "description": "For a package sold by number, check whether the number of items or units is declared as required.",
+      "status": "active",
+      "severity": "moderate",
+      "applicability": "conditional",
+      "check_type": "manual_review",
+      "review_note": "Applies when quantity is expressed by number; verify the package type and declaration."
+    },
+    {
+      "rule_id": "LM-19",
+      "rule_number": "Rule 6(10)",
+      "title": "Declarations on e-commerce listings",
+      "description": "For e-commerce transactions, check that required package declarations are also displayed on the digital or electronic listing.",
+      "status": "active",
+      "severity": "moderate",
+      "applicability": "conditional",
+      "check_type": "manual_review",
+      "review_note": "An image of the physical package cannot establish what was displayed on the online listing."
+    }
+  ]
+}
